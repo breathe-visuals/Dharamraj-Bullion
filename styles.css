@@ -1052,3 +1052,12 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
 @media (max-width: 360px) {
   .product-rates-table .cell-ask .chip-val { font-size: 0.92rem; }
 }
+
+/* Coin prices are intentionally larger while product labels retain their current size. */
+.coin-price { font-size: 1.4rem; }
+@media (max-width: 480px) {
+  .coin-price { font-size: 1.25rem; }
+}
+@media (max-width: 360px) {
+  .coin-price { font-size: 1.15rem; }
+}

@@ -78,31 +78,38 @@
     "rows": [
       {
         "name": "GOLD COIN 999 1 GM",
-        "grams": 1
+        "grams": 1,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 2 GM",
-        "grams": 2
+        "grams": 2,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 5 GM",
-        "grams": 5
+        "grams": 5,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 10 GM",
-        "grams": 10
+        "grams": 10,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 20 GM",
-        "grams": 20
+        "grams": 20,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 50 GM",
-        "grams": 50
+        "grams": 50,
+        "addAmount": 250
       },
       {
         "name": "GOLD COIN 999 100 GM",
-        "grams": 100
+        "grams": 100,
+        "addAmount": 3000
       }
     ]
   },

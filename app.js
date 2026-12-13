@@ -134,7 +134,7 @@ function symbolLabel(sym, fallback) {
 function productDisplayName(name) {
   const labels = {
     '98.s rtgs': '98.S RTGS CHORSA',
-    '98.s ref+gst': '98.S REF+GST CHORSA',
+    '98.s ref+gst': '98.S REF CHORSA',
     'silver peti+gst': 'SILVER PETI REF',
   };
   const raw = String(name || '');
