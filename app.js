@@ -131,6 +131,16 @@ function symbolLabel(sym, fallback) {
   return map[s] || fallback || s.toUpperCase();
 }
 
+function productDisplayName(name) {
+  const labels = {
+    '98.s rtgs': '98.S RTGS CHORSA',
+    '98.s ref+gst': '98.S REF+GST CHORSA',
+    'silver peti+gst': 'SILVER PETI REF',
+  };
+  const raw = String(name || '');
+  return labels[raw.trim().toLowerCase()] || raw;
+}
+
 /* ================================================================
    CHANGE DETECTION — 3-second linger
    ================================================================ */
@@ -164,7 +174,7 @@ function buildTableHTML(rows, prevMap, colLabel, type) {
     const prv = prevMap[itemKey(cur)] || {};
     const k = itemKey(cur);
     return `<tr data-key="${k}">
-      <td class="rowhead">${escape(symbolLabel(cur.symbol, cur.name))}</td>
+      <td class="rowhead">${escape(type === 'mini' ? productDisplayName(cur.name || cur.symbol) : symbolLabel(cur.symbol, cur.name))}</td>
       ${type === 'mini' ? '' : `<td class="cell-bid"><span class="chip-val ${dirClass(cur.bid, prv.bid, k + '-bid')}">${fmt(cur.bid)}</span></td>`}
       <td class="cell-ask"><span class="chip-val ${dirClass(cur.ask, prv.ask, k + '-ask')}">${fmt(cur.ask)}</span></td>
       ${type === 'mini' ? '' : `<td class="cell-high"><span class="chip-val always-green">${fmt(cur.high)}</span></td>

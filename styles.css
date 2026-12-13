@@ -1044,11 +1044,11 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
   .product-rates-table .cell-ask .chip-val { font-size: 1.2rem; }
 }
 @media (min-width: 481px) and (max-width: 767px) {
-  .product-rates-table .cell-ask .chip-val { font-size: 0.92rem; }
+  .product-rates-table .cell-ask .chip-val { font-size: 1.08rem; }
 }
 @media (max-width: 480px) {
-  .product-rates-table .cell-ask .chip-val { font-size: 0.85rem; }
+  .product-rates-table .cell-ask .chip-val { font-size: 1.05rem; }
 }
 @media (max-width: 360px) {
-  .product-rates-table .cell-ask .chip-val { font-size: 0.74rem; }
+  .product-rates-table .cell-ask .chip-val { font-size: 0.92rem; }
 }
