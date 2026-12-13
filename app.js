@@ -158,28 +158,28 @@ function updateCell(el, current, previous, key, defaultClass = '') {
   if (chip.className !== nc) chip.className = nc;
 }
 
-function buildTableHTML(rows, prevMap, colLabel) {
+function buildTableHTML(rows, prevMap, colLabel, type) {
   const trs = rows.map(row => {
     const cur = rowToPlain(row);
     const prv = prevMap[itemKey(cur)] || {};
     const k = itemKey(cur);
     return `<tr data-key="${k}">
       <td class="rowhead">${escape(symbolLabel(cur.symbol, cur.name))}</td>
-      <td class="cell-bid"><span class="chip-val ${dirClass(cur.bid, prv.bid, k + '-bid')}">${fmt(cur.bid)}</span></td>
+      ${type === 'mini' ? '' : `<td class="cell-bid"><span class="chip-val ${dirClass(cur.bid, prv.bid, k + '-bid')}">${fmt(cur.bid)}</span></td>`}
       <td class="cell-ask"><span class="chip-val ${dirClass(cur.ask, prv.ask, k + '-ask')}">${fmt(cur.ask)}</span></td>
-      <td class="cell-high"><span class="chip-val always-green">${fmt(cur.high)}</span></td>
+      ${type === 'mini' ? '' : `<td class="cell-high"><span class="chip-val always-green">${fmt(cur.high)}</span></td>
       <td class="cell-low"><span class="chip-val always-red">${fmt(cur.low)}</span></td>
       <td class="cell-hl">
         <span class="chip-val always-green">${fmt(cur.high)}</span>
         <span class="hl-sep"></span>
         <span class="chip-val always-red">${fmt(cur.low)}</span>
-      </td>
+      </td>`}
     </tr>`;
   }).join('');
-  return `<table>
+  return `<table class="${type === 'mini' ? 'product-rates-table' : ''}">
     <thead><tr>
       <th>${escape(colLabel)}</th>
-      <th class="col-bid">Buy</th><th>Sell</th><th class="col-high">High</th><th class="col-low">Low</th><th class="col-hl">H / L</th>
+      ${type === 'mini' ? '<th>Sell</th>' : '<th class="col-bid">Buy</th><th>Sell</th><th class="col-high">High</th><th class="col-low">Low</th><th class="col-hl">H / L</th>'}
     </tr></thead>
     <tbody>${trs}</tbody>
   </table>`;
@@ -205,7 +205,7 @@ function renderTable(container, rows, prevMap, type) {
   }
 
   if (rebuild) {
-    container.innerHTML = buildTableHTML(rows, prevMap, colLabel);
+    container.innerHTML = buildTableHTML(rows, prevMap, colLabel, type);
   } else {
     rows.forEach((row) => {
       const cur = rowToPlain(row);
@@ -262,15 +262,7 @@ function renderApxTableRow(containerId, label, apxData) {
     tr.id = rowId;
     tr.innerHTML = `
       <td class="rowhead apx-tr-name">${escape(label)}</td>
-      <td class="cell-bid"><span class="chip-val">—</span></td>
       <td class="cell-ask"><span class="chip-val apx-chip" id="${rowId}-sell">${sellTxt}</span></td>
-      <td class="cell-high"><span class="chip-val always-green" id="${rowId}-high">${highTxt}</span></td>
-      <td class="cell-low"><span class="chip-val always-red" id="${rowId}-low">${lowTxt}</span></td>
-      <td class="cell-hl">
-        <span class="chip-val always-green" id="${rowId}-hl-high">${highTxt}</span>
-        <span class="hl-sep"></span>
-        <span class="chip-val always-red" id="${rowId}-hl-low">${lowTxt}</span>
-      </td>
     `;
     tbody.appendChild(tr);
   } else {
@@ -291,7 +283,7 @@ function renderApxTableRow(containerId, label, apxData) {
    COIN TABLE RENDERER
    Formula: price = round((baseVal/divisor * grams + premiumPerGram * grams) * (1 + premiumPercent/100))
    ================================================================ */
-function renderCoinTable(containerId, configRows, baseVal, divisor, premiumPerGram, premiumPercent, overallAdd, prevKey) {
+function renderCoinTable(containerId, configRows, baseVal, divisor, premiumPerGram, premiumPercent, overallAdd, prevKey, referenceLabel = '') {
   const container = document.getElementById(containerId);
   if (!container || !configRows?.length) return;
 
@@ -307,7 +299,7 @@ function renderCoinTable(containerId, configRows, baseVal, divisor, premiumPerGr
     /* First render — build full table */
     const rows = configRows.map((c, i) => {
       const price = base1u !== null
-        ? Math.round((base1u * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd
+        ? Math.round((base1u * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd + (Number(c.addAmount) || 0)
         : null;
       return `<tr data-coin="${escape(c.name)}">
         <td class="rowhead">${escape(c.name)}</td>
@@ -315,7 +307,7 @@ function renderCoinTable(containerId, configRows, baseVal, divisor, premiumPerGr
       </tr>`;
     }).join('');
 
-    container.innerHTML = `<table class="coin-table">
+    container.innerHTML = `${referenceLabel ? `<p class="coin-reference">${escape(referenceLabel)}</p>` : ''}<table class="coin-table">
       <thead><tr><th>Product</th><th>Price (₹)</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
@@ -326,12 +318,12 @@ function renderCoinTable(containerId, configRows, baseVal, divisor, premiumPerGr
       if (!el) return;
 
       const price = base1u !== null
-        ? Math.round((base1u * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd
+        ? Math.round((base1u * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd + (Number(c.addAmount) || 0)
         : null;
       const prevBase = prev[prevKey];
       const prevU = prevBase !== null ? prevBase / divisor : null;
       const prevP = prevU !== null
-        ? Math.round((prevU * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd
+        ? Math.round((prevU * c.grams + premiumPerGram * c.grams) * pctFactor) + flatAdd + (Number(c.addAmount) || 0)
         : null;
 
       const text = price !== null ? price.toLocaleString('en-IN') : '—';
@@ -423,7 +415,12 @@ function renderAll(data) {
   const silverOverallAdd     = data?.silverCoinOverallAdd ?? admin.silverCoins?.overallAddAmount ?? 0;
 
   renderCoinTable('goldCoinBox',   admin.goldCoins?.rows,   data?.goldCoinBase,   goldDiv,   goldPremiumPerGram,   goldPremiumPercent,   goldOverallAdd,   'goldCoinBase');
-  renderCoinTable('silverCoinBox', admin.silverCoins?.rows, data?.silverCoinBase, silverDiv, silverPremiumPerGram, silverPremiumPercent, silverOverallAdd, 'silverCoinBase');
+  const silverCoinBase = data?.silverCoinBase == null ? null : data.silverCoinBase + (Number(admin.silverCoins?.baseAddAmount) || 0);
+  renderCoinTable('silverCoinBox', admin.silverCoins?.rows, silverCoinBase, silverDiv, silverPremiumPerGram, silverPremiumPercent, silverOverallAdd, 'silverCoinBase');
+  const bar = admin.silverBar || {};
+  renderCoinTable('silverBarBox', bar.rows, data?.silverBarBase, bar.divisor || 1000,
+    bar.premiumPerGram ?? 0, bar.premiumPercent ?? 0, bar.overallAddAmount ?? 0,
+    'silverBarBase', bar.referenceLabel || 'Rate calculated from PETI CUT RTGS (1 kg rate)');
 
   /* Advance prev maps */
   prev.goldProducts = updatePrevMap(data?.goldProducts);
@@ -702,7 +699,7 @@ async function generateRateImage(pageId) {
   const gcRows = isCoins ? (admin.goldCoins?.rows || []) : [];
   const scRows = isCoins ? (admin.silverCoins?.rows || []) : [];
   const gcBase = isCoins ? toNum(data.goldCoinBase) : null;
-  const scBase = isCoins ? toNum(data.silverCoinBase) : null;
+  const scBase = isCoins && data.silverCoinBase != null ? toNum(data.silverCoinBase) + (Number(admin.silverCoins?.baseAddAmount) || 0) : null;
   const gcDiv  = admin.goldCoins?.divisor || 10;
   const scDiv  = admin.silverCoins?.divisor || 1000;
   const gcPPG  = admin.goldCoins?.premiumPerGram ?? 0;

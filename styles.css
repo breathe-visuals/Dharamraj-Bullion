@@ -336,6 +336,12 @@ body {
    ============================================================ */
 .table-wrap { width: 100%; overflow: hidden; }
 
+.product-rates-table th:first-child, .product-rates-table td:first-child { width: 58%; }
+.product-rates-table th:last-child, .product-rates-table td:last-child { width: 42%; text-align: right; }
+.product-rates-table th:last-child { padding-right: 20px; }
+.product-rates-table tbody td { padding: 13px 16px; font-size: 1.3rem; }
+.product-rates-table .rowhead { font-size: 1.12rem; }
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -390,8 +396,11 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
    PRICE CHIPS
    ============================================================ */
 .chip-val {
-  display: inline;
-  background: transparent !important;
+  display: inline-block;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 7px;
   font-size: inherit;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
@@ -399,8 +408,8 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
   transition: color 0.3s;
   white-space: nowrap;
 }
-.chip-val.up         { color: var(--up-fg); }
-.chip-val.down       { color: var(--down-fg); }
+.chip-val.up         { color: var(--up-fg); background: rgba(22,163,74,.12); border-color: rgba(22,163,74,.35); }
+.chip-val.down       { color: var(--down-fg); background: rgba(220,38,38,.11); border-color: rgba(220,38,38,.34); }
 .chip-val.same       { color: var(--neu-fg); }
 .chip-val.always-green { color: var(--up-fg); }
 .chip-val.always-red   { color: var(--down-fg); }
@@ -666,6 +675,7 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
 
 /* Coin table */
 .coin-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.coin-reference { margin: 0; padding: 10px 12px; color: var(--text-muted); font-size: .85rem; font-style: italic; }
 .coin-table th {
   padding: 10px 8px;
   text-align: left;
@@ -721,6 +731,12 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
 }
 .coin-price.up   { color: var(--up-fg); }
 .coin-price.down { color: var(--down-fg); }
+
+@media (max-width: 767px) {
+  .product-rates-table tbody td { padding: 12px 9px; font-size: 1.12rem; }
+  .product-rates-table th:first-child, .product-rates-table td:first-child { width: 58%; }
+  .product-rates-table th:last-child, .product-rates-table td:last-child { width: 42%; }
+}
 
 /* ============================================================
    BOTTOM ACTION BAR

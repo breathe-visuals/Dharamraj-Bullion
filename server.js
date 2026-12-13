@@ -45,6 +45,7 @@ function getCfg()               { return adminConfig; }
 function getProductAdj()        { return adminConfig?.productAdjustments || {}; }
 function getGoldCoinRow()       { return adminConfig?.goldCoins?.baseRow           || 'REFF ONLY IMP'; }
 function getSilverCoinRow()     { return adminConfig?.silverCoins?.baseRow         || 'SILVER 999+GST'; }
+function getSilverBarRow()       { return adminConfig?.silverBar?.baseRow           || 'PETI CUT RTGS'; }
 function getGoldCoinAdd()       { return Number(adminConfig?.goldCoins?.overallAddAmount)   || 0; }
 function getSilverCoinAdd()     { return Number(adminConfig?.silverCoins?.overallAddAmount) || 0; }
 function getApxGoldSrcRow()     { return adminConfig?.goldRates?.apxSourceRow       || '999 IMP RTGS'; }
@@ -413,6 +414,7 @@ function buildPayload() {
     /* Coin bases — row names read fresh from config each time */
     goldCoinBase:   getGoldCoinBase(),
     silverCoinBase: getSilverCoinBase(),
+    silverBarBase: getBaseAsk('swayam', getSilverBarRow()),
     goldCoinOverallAdd:   getGoldCoinAdd(),
     silverCoinOverallAdd: getSilverCoinAdd(),
     goldApxRow:         goldApxFull,
@@ -459,6 +461,7 @@ app.get('/api/debug', (req, res) => {
   res.json({
     goldCoinBase:   getGoldCoinBase(),
     silverCoinBase: getSilverCoinBase(),
+    silverBarBase: getBaseAsk('swayam', getSilverBarRow()),
     configuredRows: { APX_GOLD_SOURCE_ROW, APX_SILVER_SOURCE_ROW, SILVER_COIN_ROW, GOLD_COIN_ROW },
     productAdjustments: PRODUCT_ADJ,
     gopnathProducts: state.gopnath.rawRate.map(r => ({

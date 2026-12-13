@@ -24,7 +24,7 @@
       "unitGrams": 10,
       "addPercent": 0,
       "addPerGram": 0,
-      "addAmount": 100
+      "addAmount": 50
     },
     "REFF ONLY L": {
       "_note": "Gold Reference Only Local — rate is per 10 grams",
@@ -70,7 +70,7 @@
     }
   },
   "goldCoins": {
-    "baseRow": "REFF ONLY IMP",
+    "baseRow": "999 IMP RTGS",
     "divisor": 10,
     "premiumPerGram": 0,
     "premiumPercent": 0,
@@ -107,7 +107,8 @@
     ]
   },
   "silverCoins": {
-    "baseRow": "SILVER 999+GST",
+    "baseRow": "98.S RTGS",
+    "baseAddAmount": 4000,
     "divisor": 1000,
     "premiumPerGram": 0,
     "premiumPercent": 0,
@@ -134,13 +135,28 @@
         "grams": 100
       },
       {
-        "name": "SILVER COIN 999 500 GM",
-        "grams": 500
+        "name": "SILVER COIN 999 200 GM",
+        "grams": 200
       },
       {
-        "name": "SILVER COIN 999 1 KG",
-        "grams": 1000
+        "name": "SILVER COIN 999 250 GM",
+        "grams": 250
       }
+    ]
+  },
+  "silverBar": {
+    "baseRow": "PETI CUT RTGS",
+    "divisor": 1000,
+    "premiumPerGram": 0,
+    "premiumPercent": 0,
+    "overallAddAmount": 0,
+    "referenceLabel": "Rate calculated from PETI CUT RTGS (1 kg rate)",
+    "rows": [
+      { "name": "SILVER BAR 100 GM", "grams": 100, "addAmount": 600 },
+      { "name": "SILVER BAR 200 GM", "grams": 200, "addAmount": 1000 },
+      { "name": "SILVER BAR 250 GM", "grams": 250, "addAmount": 1200 },
+      { "name": "SILVER BAR 500 GM", "grams": 500, "addAmount": 1500 },
+      { "name": "SILVER BAR 1 KG", "grams": 1000, "addAmount": 2200 }
     ]
   },
   "goldRates": {

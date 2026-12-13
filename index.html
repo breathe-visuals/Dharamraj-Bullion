@@ -191,6 +191,10 @@
           onclick="switchCoinTab('silvercoin')">
           <span class="coin-tab-icon">◈</span> Silver Coin
         </button>
+        <button class="coin-tab" id="tab-silverbar" role="tab" aria-selected="false" aria-controls="panel-silverbar"
+          onclick="switchCoinTab('silverbar')">
+          <span class="coin-tab-icon">▰</span> Silver Bar
+        </button>
       </div>
 
       <!-- Gold Coin Panel -->
@@ -211,6 +215,12 @@
           </div>
         </article>
         <p class="coin-note">Rates are exclusive of making charges and packing charges.*</p>
+      </div>
+      <div class="coin-panel hidden" id="panel-silverbar" role="tabpanel" aria-labelledby="tab-silverbar">
+        <article class="rate-card">
+          <div class="table-wrap" id="silverBarBox"><p class="empty-msg">Connecting…</p></div>
+        </article>
+        <p class="coin-note">Rates are calculated from PETI CUT RTGS (1 kg rate).*</p>
       </div>
     </section>
 
