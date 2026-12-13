@@ -182,10 +182,24 @@ function standardizeItem(item, sourceKey) {
 }
 
 function visibleProducts(rows, sourceKey) {
-  return rows
+  const products = rows
     .filter(row => String(row?.IsDisplay).toLowerCase() === 'true')
     .map(row    => applyAdjToItem(standardizeItem(row, sourceKey)))  /* adjustment applied here */
     .filter(Boolean);
+  if (sourceKey !== 'swayam') return products;
+
+  const silverOrder = [
+    '98.s rtgs',
+    '98.s ref+gst',
+    'peti cut rtgs',
+    'silver peti+gst',
+    'peti 30 kilo rtgs',
+  ];
+  return products.sort((a, b) => {
+    const ai = silverOrder.indexOf(String(a.name || '').trim().toLowerCase());
+    const bi = silverOrder.indexOf(String(b.name || '').trim().toLowerCase());
+    return (ai < 0 ? silverOrder.length : ai) - (bi < 0 ? silverOrder.length : bi);
+  });
 }
 
 /* Search full raw Rate array by Name field — ignores IsDisplay */

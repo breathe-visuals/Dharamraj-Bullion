@@ -1034,3 +1034,21 @@ tbody tr:hover { background: rgba(0,51,54,0.03); }
   .karat-purity { font-size: 0.55rem; }
   .karat-unit { font-size: 0.52rem; }
 }
+
+/* Keep Product Rates sell values as large as their product names at every breakpoint. */
+.product-rates-table .cell-ask .chip-val { font-size: 1.05rem; font-weight: 800; }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .product-rates-table .cell-ask .chip-val { font-size: 1.08rem; }
+}
+@media (min-width: 1280px) {
+  .product-rates-table .cell-ask .chip-val { font-size: 1.2rem; }
+}
+@media (min-width: 481px) and (max-width: 767px) {
+  .product-rates-table .cell-ask .chip-val { font-size: 0.92rem; }
+}
+@media (max-width: 480px) {
+  .product-rates-table .cell-ask .chip-val { font-size: 0.85rem; }
+}
+@media (max-width: 360px) {
+  .product-rates-table .cell-ask .chip-val { font-size: 0.74rem; }
+}
