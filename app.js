@@ -361,8 +361,7 @@ function renderKaratGrid(karatRates) {
 
   karatRates.forEach(k => {
     const el = document.getElementById(`kp-${k.karat}`);
-    const fillerEl = k.karat === 24 ? document.getElementById('kp-filler-24') : null;
-    if (!el && !fillerEl) return;
+    if (!el) return;
 
     const prevPrice = prevKaratPrices[k.karat] ?? null;
     const text = k.ask !== null ? k.ask.toLocaleString('en-IN') : '—';
@@ -374,11 +373,6 @@ function renderKaratGrid(karatRates) {
       if (el.textContent !== text) el.textContent = text;
       if (el.className !== cls) el.className = cls;
     }
-    if (fillerEl) {
-      if (fillerEl.textContent !== text) fillerEl.textContent = text;
-      if (fillerEl.className !== cls) fillerEl.className = cls;
-    }
-
     prevKaratPrices[k.karat] = k.ask;
   });
 }
